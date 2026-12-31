@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Audio to Text — Store Graphics</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 512x512 Full-Bleed Play Store App Icon (matches Android launcher icon & Neo-Brutalist theme) */
+  .icon-canvas {
+    position: relative;
+    width: 512px;
+    height: 512px;
+    background: #F2F2F5;
+    overflow: hidden;
+  }
+  .icon-stripe {
+    position: absolute;
+    width: 580px;
+    height: 220px;
+    background: #B3A7FA;
+    opacity: 0.72;
+    transform: rotate(-38deg);
+    right: -120px;
+    top: 120px;
+  }
+  .icon-slash {
+    position: absolute;
+    width: 440px;
+    height: 44px;
+    background: #111111;
+    transform: rotate(-38deg);
+    right: -80px;
+    bottom: 70px;
+  }
+
+  /* 1024x500 Play Store Feature Graphic */
+  .feature-canvas {
+    position: relative;
+    width: 1024px;
+    height: 500px;
+    background: linear-gradient(140deg, #5B4CF5 0%, #4F46E5 48%, #312E81 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 72px;
+    color: #FFFFFF;
+  }
+  .fg-facet {
+    position: absolute;
+    width: 580px;
+    height: 580px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 54px;
+    transform: rotate(-20deg);
+    right: -160px;
+    top: -180px;
+  }
+  .fg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.14) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    opacity: 0.35;
+  }
+  .fg-left {
+    position: relative;
+    z-index: 5;
+    flex: 1.15;
+  }
+  .fg-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .fg-brand-bars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+  }
+  .fg-brand-bars span {
+    display: block;
+    width: 5px;
+    border-radius: 99px;
+    background: #FFFFFF;
+  }
+  .fg-title {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.8px;
+  }
+  .fg-sub {
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #E0DCFF;
+  }
+  .fg-pills {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+  }
+  .fg-pill {
+    background: #FFFFFF;
+    color: #0E0E12;
+    border: 3px solid #111111;
+    border-radius: 13px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 900;
+    box-shadow: 4px 4px 0 #111111;
+  }
+  .fg-pill.lav {
+    background: #E6E1FD;
+    color: #312E81;
+  }
+  .fg-right {
+    position: relative;
+    z-index: 5;
+    flex: 0.85;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const mode = new URLSearchParams(window.location.search).get('mode') || 'icon';
+const root = document.getElementById('root');
+
+// Crisp Neo-Brutalist Document [T] + Lavender Waveform Emblem SVG (exact match to launcher & Home hero)
+function heroEmblemSVG(size) {
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Document hard black offset shadow -->
+    <path d="M46 38 L142 38 L174 70 L174 198 L46 198 Z" fill="#111111" />
+    <!-- White document body + bold Neo-Brutalist outline -->
+    <path d="M36 28 L132 28 L164 60 L164 188 L36 188 Z" fill="#FFFFFF" stroke="#111111" stroke-width="8" stroke-linejoin="round" />
+    <!-- Folded corner -->
+    <path d="M132 28 L132 60 L164 60 Z" fill="#111111" />
+    <!-- Subtle grey text lines -->
+    <rect x="56" y="58" width="52" height="10" rx="5" fill="#9CA3AF" />
+    <rect x="56" y="78" width="76" height="10" rx="5" fill="#9CA3AF" />
+    <rect x="56" y="98" width="88" height="10" rx="5" fill="#9CA3AF" />
+    <!-- Bold black [T] square badge -->
+    <rect x="56" y="122" width="46" height="46" rx="9" fill="#111111" />
+    <rect x="66" y="132" width="26" height="7.5" rx="2" fill="#FFFFFF" />
+    <rect x="75.2" y="132" width="7.6" height="27" rx="2" fill="#FFFFFF" />
+    <!-- Spark ticks -->
+    <line x1="184" y1="54" x2="196" y2="36" stroke="#111111" stroke-width="7" stroke-linecap="round" />
+    <line x1="196" y1="68" x2="212" y2="56" stroke="#111111" stroke-width="7" stroke-linecap="round" />
+    <!-- Overlapping lavender waveform card shadow -->
+    <rect x="116" y="134" width="106" height="78" rx="18" fill="#111111" />
+    <!-- Lavender waveform card -->
+    <rect x="108" y="126" width="106" height="78" rx="18" fill="#E6E1FD" stroke="#111111" stroke-width="6.5" />
+    <!-- Crisp purple waveform bars -->
+    <rect x="122" y="157" width="7.5" height="16" rx="3.75" fill="#4F46E5" />
+    <rect x="134" y="148" width="7.5" height="34" rx="3.75" fill="#4F46E5" />
+    <rect x="146" y="154" width="7.5" height="22" rx="3.75" fill="#4F46E5" />
+    <rect x="158" y="139" width="7.5" height="52" rx="3.75" fill="#4F46E5" />
+    <rect x="170" y="146" width="7.5" height="38" rx="3.75" fill="#4F46E5" />
+    <rect x="182" y="151" width="7.5" height="28" rx="3.75" fill="#4F46E5" />
+    <rect x="194" y="158" width="7.5" height="14" rx="3.75" fill="#4F46E5" />
+  </svg>`;
+}
+
+if (mode === 'icon') {
+  root.innerHTML = `
+  <div class="icon-canvas">
+    <div class="icon-stripe"></div>
+    <div class="icon-slash"></div>
+    <div style="position:relative; z-index:5; width:512px; height:512px; display:flex; align-items:center; justify-content:center;">
+      ${heroEmblemSVG(372)}
+    </div>
+  </div>`;
+} else {
+  root.innerHTML = `
+  <div class="feature-canvas">
+    <div class="fg-facet"></div>
+    <div class="fg-dots"></div>
+    <div class="fg-left">
+      <div class="fg-brand">
+        <div class="fg-brand-bars">
+          <span style="height:10px"></span>
+          <span style="height:18px"></span>
+          <span style="height:28px"></span>
+          <span style="height:20px"></span>
+          <span style="height:12px"></span>
+        </div>
+        <span style="font-size:21px;font-weight:800;letter-spacing:-0.3px;">Offline Voice Studio</span>
+      </div>
+      <div class="fg-title">Audio to Text</div>
+      <div class="fg-sub">100% Offline Speech-to-Text • 75+ Languages</div>
+      <div class="fg-pills">
+        <div class="fg-pill">Live Mic</div>
+        <div class="fg-pill lav">Audio &amp; Video</div>
+        <div class="fg-pill">TXT • SRT • PDF</div>
+      </div>
+    </div>
+    <div class="fg-right">
+      <div style="background:#F2F2F5; border:5px solid #111111; border-radius:40px; padding:22px; box-shadow:12px 12px 0 #111111;">
+        ${heroEmblemSVG(265)}
+      </div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>

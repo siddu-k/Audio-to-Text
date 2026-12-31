@@ -23,5 +23,5 @@ description: Project Rules for Audio to Text — Native Kotlin + Jetpack Compose
    - Keep Firebase Analytics (`google-services.json`, `firebase-bom:35.3.0`, `firebase-analytics`) wired with privacy-safe events only (never log audio or transcript content).
 
 5. **Play Store Screenshots & Cert Backup:**
-   - Store Play Store screenshots and generator code inside `play-store/screenshots/` (generated via HTML/CSS + headless Chrome at `1080×1920` with real app UI).
+   - Store Play Store graphics (`play-store/app-icon-512x512.png`, `play-store/feature-graphic-1024x500.png`, and `play-store/screenshots/01_*.png`..`06_*.png`) and generator scripts inside `play-store/`.
    - Store any signing keystores, `keystore.properties`, upload PEMs, `google-services.json`, and `app-release-info.md` (always including the exact signed `.aab` path plus inline Short Description and Full Description) in `C:\siddu\Androidapps\CERTS & PASS\Audio to Text\` and push to `https://github.com/siddu-k/Appkeys-dontdelete.git`.
