@@ -24,4 +24,4 @@ description: Project Rules for Audio to Text — Native Kotlin + Jetpack Compose
 
 5. **Play Store Screenshots & Cert Backup:**
    - Store Play Store screenshots and generator code inside `play-store/screenshots/` (generated via HTML/CSS + headless Chrome at `1080×1920` with real app UI).
-   - Store any signing keystores, `keystore.properties`, upload PEMs, `google-services.json`, and `app-release-info.md` (always including the exact signed `.aab` path and App Short Description) in `C:\siddu\Androidapps\CERTS & PASS\Audio to Text\` and push to `https://github.com/siddu-k/Appkeys-dontdelete.git`.
+   - Store any signing keystores, `keystore.properties`, upload PEMs, `google-services.json`, and `app-release-info.md` (always including the exact signed `.aab` path plus inline Short Description and Full Description) in `C:\siddu\Androidapps\CERTS & PASS\Audio to Text\` and push to `https://github.com/siddu-k/Appkeys-dontdelete.git`.
