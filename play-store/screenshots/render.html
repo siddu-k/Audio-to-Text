@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>Audio to Text — Play Store Screenshots</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background: linear-gradient(155deg, #5B4CF5 0%, #4F46E5 42%, #312E81 100%);
+    overflow: hidden;
+    color: #FFFFFF;
+  }
+
+  .bg-facet-1 {
+    position: absolute;
+    width: 980px;
+    height: 980px;
+    background: rgba(255, 255, 255, 0.06);
+    transform: rotate(-22deg);
+    top: -360px;
+    right: -340px;
+    border-radius: 72px;
+  }
+  .bg-facet-2 {
+    position: absolute;
+    width: 820px;
+    height: 820px;
+    background: rgba(17, 17, 17, 0.14);
+    transform: rotate(18deg);
+    bottom: -260px;
+    left: -300px;
+    border-radius: 64px;
+  }
+  .bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 2px, transparent 2px);
+    background-size: 44px 44px;
+    opacity: 0.35;
+  }
+
+  .brand-row {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+  }
+  .brand-logo span {
+    display: block;
+    width: 8px;
+    border-radius: 99px;
+    background: #FFFFFF;
+  }
+  .brand-name {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  .headline {
+    position: relative;
+    z-index: 5;
+    font-size: 86px;
+    font-weight: 900;
+    line-height: 1.07;
+    letter-spacing: -2.2px;
+    color: #FFFFFF;
+  }
+  .headline-center {
+    text-align: center;
+    padding: 96px 64px 0;
+  }
+  .subhead {
+    position: relative;
+    z-index: 5;
+    margin-top: 22px;
+    font-size: 34px;
+    font-weight: 600;
+    color: #E0DCFF;
+    line-height: 1.35;
+  }
+
+  .phone-frame {
+    position: relative;
+    background: #0F0F14;
+    border-radius: 76px;
+    padding: 20px;
+    box-shadow:
+      0 42px 95px rgba(10, 8, 36, 0.52),
+      0 0 0 4px rgba(255, 255, 255, 0.16),
+      14px 18px 0 rgba(17, 17, 17, 0.88);
+  }
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #F2F2F5;
+    border-radius: 58px;
+    overflow: hidden;
+  }
+  .phone-camera {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0F0F14;
+    z-index: 30;
+  }
+  .status-bar {
+    height: 76px;
+    padding: 22px 44px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 800;
+    color: #111111;
+    background: #F2F2F5;
+    position: relative;
+    z-index: 20;
+  }
+
+  .neo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    color: #0E0E12;
+    border: 4px solid #111111;
+    border-radius: 20px;
+    padding: 18px 24px;
+    font-size: 27px;
+    font-weight: 900;
+    box-shadow: 7px 7px 0 #111111;
+  }
+  .neo-pill.lavender {
+    background: #E6E1FD;
+    color: #312E81;
+  }
+
+  .neo-card {
+    background: #FFFFFF;
+    border: 4px solid #111111;
+    border-radius: 26px;
+    box-shadow: 8px 8px 0 #111111;
+  }
+
+  .app-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 34px 20px;
+    color: #0E0E12;
+    font-size: 34px;
+    font-weight: 900;
+  }
+  .app-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .app-card {
+    background: #FFFFFF;
+    border: 3.5px solid #111111;
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 #111111;
+  }
+  .app-flat {
+    background: #FFFFFF;
+    border: 2.5px solid #D6D6E0;
+    border-radius: 22px;
+  }
+  .app-btn-primary {
+    background: #4F46E5;
+    color: #FFFFFF;
+    border: 3.5px solid #111111;
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 #111111;
+    font-size: 29px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 28px;
+  }
+  .app-btn-white {
+    background: #FFFFFF;
+    color: #0E0E12;
+    border: 3.5px solid #111111;
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 #111111;
+    font-size: 28px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 24px;
+  }
+
+  .real-shot {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .wf-bars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 120px;
+    padding: 0 12px;
+  }
+  .wf-bar {
+    width: 10px;
+    border-radius: 99px;
+  }
+
+  .orbit-wrap {
+    position: relative;
+    width: 680px;
+    height: 560px;
+    margin: 34px auto 0;
+  }
+  .orbit-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 430px;
+    height: 430px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 4px dashed rgba(255, 255, 255, 0.35);
+  }
+  .orbit-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 176px;
+    height: 176px;
+    border-radius: 44px;
+    background: #FFFFFF;
+    border: 5px solid #111111;
+    box-shadow: 10px 10px 0 #111111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .orbit-node {
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    border-radius: 32px;
+    background: #FFFFFF;
+    border: 4px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #0E0E12;
+    font-weight: 900;
+    font-size: 30px;
+  }
+  .orbit-node small {
+    font-size: 18px;
+    color: #4F46E5;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  .lang-bubble {
+    position: absolute;
+    z-index: 25;
+    padding: 18px 30px;
+    border-radius: 24px;
+    font-size: 36px;
+    font-weight: 900;
+    border: 4px solid #111111;
+    box-shadow: 7px 7px 0 #111111;
+  }
+
+  .app-bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: #FFFFFF;
+    border-top: 3px solid #D6D6E0;
+    display: flex;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 12px;
+  }
+  .nav-tab {
+    flex: 1;
+    height: 100%;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #111111;
+  }
+  .nav-tab.active {
+    background: #E6E1FD;
+    color: #4F46E5;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const slide = parseInt(params.get('slide') || '1', 10);
+const root = document.getElementById('root');
+
+// Crisp Material/Lucide SVGs matching our Kotlin Compose UI identically
+const IC = {
+  back: (c='#111111', s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>`,
+  home: (c='#111111', s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`,
+  folder: (c='#111111', s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>`,
+  settings: (c='#111111', s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.31-.07.63-.07.94s.02.63.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>`,
+  music: (c='#FFFFFF', s=38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`,
+  globe: (c='#4F46E5', s=32) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`,
+  lock: (c='#312E81', s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>`,
+  bolt: (c='#4F46E5', s=30) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>`,
+  search: (c='#111111', s=38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`,
+  play: (c='#FFFFFF', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M8 5v14l11-7z"/></svg>`,
+  pause: (c='#FFFFFF', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
+  stop: (c='#111111', s=26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M6 6h12v12H6z"/></svg>`,
+  download: (c='#4F46E5', s=32) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>`,
+  edit: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`,
+  copy: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>`,
+  upload: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>`,
+  share: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>`,
+  trash: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`,
+  more: (c='#111111', s=28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>`,
+};
+
+function waveformHTML(heights) {
+  return `<div class="wf-bars">` + heights.map((h, i) => {
+    const dist = Math.abs((i / heights.length) - 0.5) * 2;
+    const color = dist < 0.35 ? '#4F46E5' : dist < 0.7 ? '#7568F5' : '#ABA0FA';
+    return `<div class="wf-bar" style="height:${Math.round(h * 100)}%; background:${color};"></div>`;
+  }).join('') + `</div>`;
+}
+
+const brandWaveSVG = `
+  <div class="brand-logo">
+    <span style="height:16px"></span>
+    <span style="height:28px"></span>
+    <span style="height:44px"></span>
+    <span style="height:32px"></span>
+    <span style="height:20px"></span>
+  </div>
+`;
+
+const wfDemo = [0.22,0.34,0.18,0.52,0.44,0.68,0.32,0.78,0.55,0.92,0.64,0.88,0.48,0.98,0.72,0.84,0.45,0.94,0.62,0.76,0.38,0.66,0.50,0.42,0.28,0.36,0.20];
+
+// Slide 1: Hero — Real Home screen in angled Neo-Brutalist phone + badges (zero overlap!)
+if (slide === 1) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div style="padding: 84px 68px 0;">
+      <div class="brand-row">
+        ${brandWaveSVG}
+        <div class="brand-name">Audio to Text</div>
+      </div>
+      <div class="headline" style="margin-top: 40px; font-size: 92px;">
+        100% Offline<br/>Speech to Text
+      </div>
+      <div class="subhead">
+        Powered by TinyASR on-device AI.<br/>Zero cloud uploads. Total privacy.
+      </div>
+    </div>
+
+    <!-- Clean left Neo-Brutalist trust pills (clear of the angled phone!) -->
+    <div style="position:absolute; left:52px; top:660px; z-index:10; display:flex; flex-direction:column; gap:20px;">
+      <div class="neo-pill">${IC.globe('#4F46E5', 30)}<span>75+ Languages</span></div>
+      <div class="neo-pill lavender">${IC.lock('#312E81', 28)}<span>100% Offline AI</span></div>
+      <div class="neo-pill">${IC.bolt('#4F46E5', 28)}<span>TXT • SRT • PDF</span></div>
+    </div>
+
+    <!-- Angled Phone showcasing REAL live captured Home screen -->
+    <div class="phone-frame" style="position:absolute; right:-180px; bottom:-170px; width:770px; height:1420px; transform:rotate(-11deg);">
+      <div class="phone-screen" style="background:#F2F2F5;">
+        <div class="phone-camera"></div>
+        <div style="width:100%; height:100%; overflow:hidden; position:relative;">
+          <img src="raw/home.png" class="real-shot" style="margin-top:-24px; width:100%; height:auto;" />
+          <div style="position:absolute; bottom:0; left:0; right:0; height:290px; background:linear-gradient(to bottom, rgba(242,242,245,0) 0%, #F2F2F5 24%, #F2F2F5 100%);"></div>
+          <div class="app-bottom-nav">
+            <div class="nav-tab active">${IC.home('#4F46E5', 32)}<span>Home</span></div>
+            <div class="nav-tab">${IC.folder('#111111', 32)}<span>Projects</span></div>
+            <div class="nav-tab">${IC.settings('#111111', 32)}<span>Settings</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Slide 2: Live Recording — Voice-Reactive Mic & Real-Time Waveform
+else if (slide === 2) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div class="headline headline-center" style="padding-top:90px;">
+      Record &amp; transcribe<br/>in just one tap
+    </div>
+    <div class="subhead" style="text-align:center; padding:0 80px;">
+      Live voice-reactive waveform with pause &amp; resume
+    </div>
+
+    <div class="phone-frame" style="width:820px; height:1440px; margin:72px auto 0;">
+      <div class="phone-screen">
+        <div class="phone-camera"></div>
+        <div class="status-bar"><span>9:41</span><span>5G  100%</span></div>
+        <div class="app-topbar">
+          <div class="app-topbar-left">${IC.back()}<span>Live Recording</span></div>
+          ${IC.home()}
+        </div>
+
+        <div style="padding: 36px 44px; display:flex; flex-direction:column; align-items:center;">
+          <div style="width:340px; height:340px; border-radius:50%; background:rgba(230,225,253,0.9); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 24px rgba(179,167,250,0.32);">
+            <div style="width:262px; height:262px; border-radius:50%; background:#FFFFFF; border:9px solid #4F46E5; display:flex; align-items:center; justify-content:center;">
+              <div style="width:206px; height:206px; border-radius:50%; background:#4F46E5; display:flex; align-items:center; justify-content:center;">
+                <svg width="96" height="96" viewBox="0 0 24 24" fill="white">
+                  <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:42px; font-size:66px; font-weight:900; color:#0E0E12; letter-spacing:2px;">
+            00:01:42
+          </div>
+
+          <div style="width:100%; margin-top:34px;">
+            ${waveformHTML(wfDemo)}
+          </div>
+
+          <div style="width:100%; display:flex; gap:24px; margin-top:44px;">
+            <div class="app-btn-white" style="flex:1;">${IC.pause('#111111', 28)}<span>Pause</span></div>
+            <div class="app-btn-white" style="flex:1;">${IC.stop('#111111', 26)}<span>Stop</span></div>
+          </div>
+
+          <div class="app-card" style="width:100%; margin-top:26px; padding:24px; display:flex; align-items:center; justify-content:center; gap:12px; font-size:29px; font-weight:900; color:#0E0E12;">
+            ${IC.globe('#4F46E5', 30)}
+            <span><span style="color:#555562;">Language:</span> English &nbsp;▾</span>
+          </div>
+
+          <div style="width:100%; margin-top:24px; background:#E6E1FD; color:#3F37C9; border-radius:20px; padding:26px; text-align:center; font-size:28px; font-weight:800;">
+            Recording live audio...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Slide 3: Radial Audio & Video Formats Hub + Import UI
+else if (slide === 3) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div class="headline headline-center" style="padding-top:92px;">
+      Import any audio<br/>or video file
+    </div>
+
+    <div class="orbit-wrap">
+      <div class="orbit-ring"></div>
+      <div class="orbit-center">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="display:block;width:12px;height:30px;border-radius:9px;background:#4F46E5;"></span>
+          <span style="display:block;width:12px;height:56px;border-radius:9px;background:#111111;"></span>
+          <span style="display:block;width:12px;height:86px;border-radius:9px;background:#4F46E5;"></span>
+          <span style="display:block;width:12px;height:62px;border-radius:9px;background:#111111;"></span>
+          <span style="display:block;width:12px;height:34px;border-radius:9px;background:#4F46E5;"></span>
+        </div>
+      </div>
+      <div class="orbit-node" style="left:274px; top:4px;">MP3<small>AUDIO</small></div>
+      <div class="orbit-node" style="right:42px; top:112px;">WAV<small>LOSSLESS</small></div>
+      <div class="orbit-node" style="right:42px; bottom:112px;">MP4<small>VIDEO</small></div>
+      <div class="orbit-node" style="left:274px; bottom:4px;">MKV<small>VIDEO</small></div>
+      <div class="orbit-node" style="left:42px; bottom:112px;">MOV<small>VIDEO</small></div>
+      <div class="orbit-node" style="left:42px; top:112px;">M4A<small>VOICE</small></div>
+    </div>
+
+    <div class="phone-frame" style="width:820px; height:980px; margin:48px auto 0;">
+      <div class="phone-screen">
+        <div class="phone-camera"></div>
+        <div class="status-bar"><span>9:41</span><span>5G  100%</span></div>
+        <div class="app-topbar">
+          <div class="app-topbar-left">${IC.back()}<span>Import Audio</span></div>
+          ${IC.home()}
+        </div>
+
+        <div style="padding: 12px 38px;">
+          <div class="app-flat" style="padding:24px; display:flex; align-items:center; gap:20px;">
+            <div style="width:76px;height:76px;border-radius:18px;background:#4F46E5;display:flex;align-items:center;justify-content:center;">${IC.music('#FFFFFF', 40)}</div>
+            <div style="flex:1;">
+              <div style="font-size:30px;font-weight:900;color:#0E0E12;">Team_Standup.mp3</div>
+              <div style="font-size:24px;font-weight:600;color:#555562;margin-top:4px;">4.8 MB • 03:24</div>
+            </div>
+            <div style="font-size:24px;font-weight:800;color:#4F46E5;">Change</div>
+          </div>
+
+          <div style="margin-top:26px;">
+            ${waveformHTML(wfDemo)}
+          </div>
+
+          <div class="app-btn-primary" style="margin-top:30px;">
+            <span>Start Transcription</span>${IC.play('#FFFFFF', 28)}
+          </div>
+
+          <div class="app-flat" style="margin-top:24px; padding:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:25px; font-weight:800; color:#0E0E12;">
+              <span style="display:flex;align-items:center;gap:10px;">${IC.bolt('#4F46E5', 26)}<span>Processing with TinyASR...</span></span>
+              <span>78%</span>
+            </div>
+            <div style="margin-top:14px; height:14px; background:#E6E1FD; border-radius:99px; overflow:hidden;">
+              <div style="width:78%; height:100%; background:#4F46E5; border-radius:99px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Slide 4: Search Every Transcript Instantly
+else if (slide === 4) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div class="headline headline-center" style="padding-top:96px;">
+      Search every<br/>transcript instantly
+    </div>
+    <div class="subhead" style="text-align:center; padding:0 80px;">
+      All history saved locally on your phone
+    </div>
+
+    <div style="position:relative; width:820px; margin:76px auto 0;">
+      <div class="phone-frame" style="width:820px; height:1420px;">
+        <div class="phone-screen">
+          <div class="phone-camera"></div>
+          <div class="status-bar"><span>9:41</span><span>5G  100%</span></div>
+          <div class="app-topbar">
+            <div class="app-topbar-left">${IC.folder()}<span>Projects</span></div>
+            ${IC.home()}
+          </div>
+
+          <div style="padding: 136px 34px 0; display:flex; flex-direction:column; gap:22px;">
+            <div style="display:flex; gap:14px;">
+              <span style="background:#4F46E5;color:#FFF;padding:12px 24px;border-radius:16px;font-size:23px;font-weight:800;">Newest</span>
+              <span style="background:#FFF;color:#0E0E12;border:2px solid #D6D6E0;padding:12px 24px;border-radius:16px;font-size:23px;font-weight:800;">Oldest</span>
+              <span style="background:#FFF;color:#0E0E12;border:2px solid #D6D6E0;padding:12px 24px;border-radius:16px;font-size:23px;font-weight:800;">A–Z</span>
+              <span style="background:#FFF;color:#0E0E12;border:2px solid #D6D6E0;padding:12px 24px;border-radius:16px;font-size:23px;font-weight:800;">Longest</span>
+            </div>
+
+            ${[
+              ['Product_Launch_Sync', 'English • 12 min 18 sec • Today', 'Launch timeline confirmed for Q1 release...'],
+              ['Design_Review_Call', 'English • 8 min 40 sec • Yesterday', 'Finalize launch icons and Play Store preview...'],
+              ['Lecture_AI_Notes', 'Hindi • 18 min 05 sec • 2 Jan', 'On-device quantized zipformer architecture...'],
+              ['Podcast_Interview', 'Telugu • 24 min 12 sec • 28 Dec', 'Offline speech recognition accuracy metrics...'],
+            ].map(([title, meta, snippet]) => `
+              <div class="app-card" style="padding:24px; display:flex; align-items:center; gap:20px;">
+                <div style="width:74px;height:74px;border-radius:18px;background:#4F46E5;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.music('#FFFFFF', 38)}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:29px;font-weight:900;color:#0E0E12;">${title}</div>
+                  <div style="font-size:22px;font-weight:600;color:#555562;margin-top:4px;">${meta}</div>
+                  <div style="font-size:21px;font-weight:600;color:#4F46E5;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${snippet}</div>
+                </div>
+                <div style="width:58px;height:58px;border-radius:50%;background:#0E0E12;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.play('#FFFFFF', 28)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="app-bottom-nav">
+            <div class="nav-tab">${IC.home('#111111', 32)}<span>Home</span></div>
+            <div class="nav-tab active">${IC.folder('#4F46E5', 32)}<span>Projects</span></div>
+            <div class="nav-tab">${IC.settings('#111111', 32)}<span>Settings</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neo-card" style="position:absolute; top:195px; left:-56px; right:-56px; z-index:25; padding:28px 36px; display:flex; align-items:center; gap:22px;">
+        ${IC.search('#111111', 42)}
+        <span style="font-size:38px; font-weight:900; color:#0E0E12; flex:1;">Product Launch<span style="color:#4F46E5;">|</span></span>
+        <span style="background:#E6E1FD; color:#4F46E5; font-size:24px; font-weight:900; padding:10px 20px; border-radius:14px;">4 matches</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Slide 5: Edit, Word Timestamps, Switch Language & Export TXT/SRT/PDF
+else if (slide === 5) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div class="headline headline-center" style="padding-top:92px;">
+      Edit, sync playback<br/>&amp; export anywhere
+    </div>
+    <div class="subhead" style="text-align:center; padding:0 80px;">
+      Switch language anytime • Export TXT, SRT &amp; PDF
+    </div>
+
+    <div style="position:relative; width:820px; margin:72px auto 0;">
+      <div class="phone-frame" style="width:820px; height:1420px;">
+        <div class="phone-screen">
+          <div class="phone-camera"></div>
+          <div class="status-bar"><span>9:41</span><span>5G  100%</span></div>
+          <div class="app-topbar">
+            <div class="app-topbar-left">${IC.back()}<span>Transcription Results</span></div>
+            ${IC.home()}
+          </div>
+
+          <div style="padding: 8px 34px; display:flex; flex-direction:column; gap:20px;">
+            <div class="app-flat" style="padding:20px 24px; display:flex; align-items:center; gap:18px;">
+              <div style="width:70px;height:70px;border-radius:16px;background:#4F46E5;display:flex;align-items:center;justify-content:center;">${IC.music('#FFFFFF', 36)}</div>
+              <div style="flex:1;">
+                <div style="font-size:28px;font-weight:900;color:#0E0E12;">Product_Launch_Sync</div>
+                <div style="font-size:22px;font-weight:600;color:#555562;margin-top:3px;">English • 2 min 14 sec</div>
+              </div>
+              ${IC.download('#4F46E5', 32)}
+              ${IC.edit('#111111', 28)}
+            </div>
+
+            <div style="display:flex; gap:14px;">
+              <span style="background:#FFF;color:#0E0E12;border:2px solid #D6D6E0;padding:11px 22px;border-radius:14px;font-size:22px;font-weight:800;">Edit Text</span>
+              <span style="background:#4F46E5;color:#FFF;padding:11px 22px;border-radius:14px;font-size:22px;font-weight:800;">Word Timestamps (32)</span>
+            </div>
+
+            <div class="app-flat" style="padding:26px; min-height:460px;">
+              <div style="font-size:21px;font-weight:700;color:#555562;margin-bottom:18px;">Tap any word to jump audio playback</div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:28px; font-weight:700; line-height:1.45;">
+                ${['Good','morning','everyone,','welcome','to','our','offline','Audio','to','Text','studio.','Every','recording','is','transcribed','privately','on','your','Android','device','with','word-level','timestamps','and','instant','SRT','&','PDF','export.'].map((w, idx) => `
+                  <span style="padding:7px 14px; border-radius:12px; background:${idx===7||idx===8||idx===9 ? '#4F46E5' : '#F3F3F8'}; color:${idx===7||idx===8||idx===9 ? '#FFFFFF' : '#0E0E12'};">${w}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Clean Neo-Brutalist Player Bar (NO play button shadow!) + EN chip -->
+            <div style="background:#FFF; border:3px solid #111111; border-radius:24px; padding:18px 22px; display:flex; align-items:center; gap:18px;">
+              <div style="width:74px;height:74px;border-radius:50%;background:#4F46E5;border:3px solid #111111;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${IC.pause('#FFFFFF', 34)}</div>
+              <div style="flex:1;">
+                <div style="display:flex;justify-content:space-between;font-size:21px;font-weight:800;color:#0E0E12;margin-bottom:10px;">
+                  <span>00:46</span><span style="color:#555562;">02:14</span>
+                </div>
+                <div style="position:relative;height:16px;background:#F3F3F8;border:3px solid #111111;border-radius:99px;">
+                  <div style="width:38%;height:100%;background:#4F46E5;border-radius:99px;"></div>
+                  <div style="position:absolute;left:36%;top:-9px;width:30px;height:30px;border-radius:50%;background:#FFF;border:4px solid #111111;"></div>
+                </div>
+              </div>
+              <div style="background:#E6E1FD;border:3px solid #111111;border-radius:16px;padding:12px 16px;display:flex;align-items:center;gap:6px;font-size:22px;font-weight:900;color:#0E0E12;">${IC.globe('#4F46E5', 22)}<span>EN ▾</span></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+              ${[[IC.copy(),'Copy'],[IC.upload(),'Export'],[IC.share(),'Share'],[IC.edit(),'Rename'],[IC.trash(),'Delete'],[IC.more(),'More']].map(([svg,lb]) => `
+                <div class="app-flat" style="padding:18px; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                  ${svg}
+                  <div style="font-size:22px;font-weight:800;color:#0E0E12;">${lb}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="neo-card" style="position:absolute; bottom:110px; left:-46px; right:-46px; z-index:25; padding:22px 30px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:28px;font-weight:900;color:#0E0E12;">Export Ready:</span>
+        <div style="display:flex; gap:14px;">
+          <span style="background:#4F46E5;color:#FFF;border:3px solid #111111;border-radius:14px;padding:10px 22px;font-size:26px;font-weight:900;">.TXT</span>
+          <span style="background:#E6E1FD;color:#312E81;border:3px solid #111111;border-radius:14px;padding:10px 22px;font-size:26px;font-weight:900;">.SRT</span>
+          <span style="background:#FFFFFF;color:#0E0E12;border:3px solid #111111;border-radius:14px;padding:10px 22px;font-size:26px;font-weight:900;">.PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Slide 6: 75+ Offline Languages — REAL captured Download Language screenshot + cleanly positioned speech bubbles
+else if (slide === 6) {
+  root.innerHTML = `
+  <div class="canvas">
+    <div class="bg-facet-1"></div>
+    <div class="bg-facet-2"></div>
+    <div class="bg-dots"></div>
+
+    <div class="headline headline-center" style="padding-top:86px; font-size:78px;">
+      Transcribe in English,<br/>Hindi, Telugu, Spanish<br/>&amp; 70+ languages
+    </div>
+
+    <div style="position:relative; width:820px; margin:66px auto 0;">
+      <div class="phone-frame" style="width:820px; height:1420px;">
+        <div class="phone-screen" style="background:#F2F2F5;">
+          <div class="phone-camera"></div>
+          <img src="raw/languages.png" class="real-shot" style="margin-top:-20px; width:100%; height:auto;" />
+        </div>
+      </div>
+
+      <!-- Speech bubbles placed neatly along the outer frame edges so all language rows stay legible -->
+      <div class="lang-bubble" style="background:#4F46E5; color:#FFFFFF; right:-76px; top:390px; transform:rotate(4deg);">
+        नमस्ते !
+      </div>
+      <div class="lang-bubble" style="background:#FFFFFF; color:#0E0E12; left:-78px; top:880px; transform:rotate(-4deg);">
+        నమస్కారం !
+      </div>
+      <div class="lang-bubble" style="background:#E6E1FD; color:#312E81; right:-72px; top:1040px; transform:rotate(3deg);">
+        ¡Hola!
+      </div>
+      <div class="lang-bubble" style="background:#FFFFFF; color:#4F46E5; left:-68px; top:1210px; transform:rotate(-3deg);">
+        こんにちは
+      </div>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>

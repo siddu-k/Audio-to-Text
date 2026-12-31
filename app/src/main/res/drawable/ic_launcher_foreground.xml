@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hard offset shadow -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M31,29 L67,29 L79,41 L79,82 L31,82 Z" />
+    <!-- White document with crisp black Neo-Brutalist border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#111111"
+        android:strokeWidth="3.2"
+        android:pathData="M28,26 L64,26 L76,38 L76,79 L28,79 Z" />
+    <!-- Document corner fold -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M64,26 L64,38 L76,38 Z" />
+    <!-- Text lines -->
+    <path android:fillColor="#9CA3AF" android:pathData="M36,37 h18 v3.5 h-18 z" />
+    <path android:fillColor="#9CA3AF" android:pathData="M36,44 h26 v3.5 h-26 z" />
+    <!-- Bold black T badge -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M36,53 h14 a3,3 0 0 1 3,3 v12 a3,3 0 0 1 -3,3 h-14 a3,3 0 0 1 -3,-3 v-12 a3,3 0 0 1 3,-3 z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M38,57 h10 v2.5 h-3.7 v8.5 h-2.6 v-8.5 h-3.7 z" />
+    <!-- Lavender waveform overlay badge -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M56,57 h25 a4,4 0 0 1 4,4 v17 a4,4 0 0 1 -4,4 h-25 a4,4 0 0 1 -4,-4 v-17 a4,4 0 0 1 4,-4 z" />
+    <path
+        android:fillColor="#CFC9FF"
+        android:strokeColor="#111111"
+        android:strokeWidth="2.5"
+        android:pathData="M54,54 h25 a4,4 0 0 1 4,4 v17 a4,4 0 0 1 -4,4 h-25 a4,4 0 0 1 -4,-4 v-17 a4,4 0 0 1 4,-4 z" />
+    <!-- Waveform bars -->
+    <path android:fillColor="#4F46E5" android:pathData="M57,64 h2.5 v5 h-2.5 z" />
+    <path android:fillColor="#4F46E5" android:pathData="M61.5,61 h2.5 v11 h-2.5 z" />
+    <path android:fillColor="#4F46E5" android:pathData="M66,58.5 h2.5 v16 h-2.5 z" />
+    <path android:fillColor="#4F46E5" android:pathData="M70.5,61.5 h2.5 v10 h-2.5 z" />
+    <path android:fillColor="#4F46E5" android:pathData="M75,64 h2.5 v5 h-2.5 z" />
+</vector>

@@ -1,0 +1,30 @@
+# Gradle & Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+build/
+app/build/
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# Rust build artifacts & upstream pre-trained model weights (app downloads models on-demand from Hugging Face)
+native-tinyasr/tinyasr/target/
+native-tinyasr/tinyasr/models/
+native-tinyasr/tinyasr-jni/target/
+
+# Signing keys & passwords (backed up in C:\siddu\Androidapps\CERTS & PASS -> Appkeys-dontdelete)
+*.keystore
+*.jks
+keystore.properties
+
+# OS junk
+.DS_Store
+Thumbs.db
